@@ -1,0 +1,6 @@
+version: v2
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.30.0
+    out: ../../../gormizer
+    opt:
+      - paths=source_relative

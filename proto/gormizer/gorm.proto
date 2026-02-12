@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package alexheld.gormizer;
+
+option go_package = "github.com/alex-held/protoc-gen-gorm/gormizer;gormizeropts";
+
+import "google/protobuf/descriptor.proto";
+
+
+// TODO: The option number 52119 lies within the internally reserved extension
+// range. I believe a publicly unique number should be requested.
+
+// Currently no file options
+extend google.protobuf.FileOptions {
+  GormFileOptions file_opts = 52119;
+}
+
+message GormFileOptions {
+}
+
+// Validation rules applied at the message level
+extend google.protobuf.MessageOptions {
+  // ormable will cause orm code to be generated for this message/object
+  GormMessageOptions opts = 52119;
+}
+
+message GormMessageOptions {
+  bool gormize = 1;
+  repeated ExtraField include = 2;
+  string table = 3;
+}
+
+message ExtraField {
+  string type = 1;
+  string name = 2;
+  string tag = 3;
+  string package = 4;
+}
+
+// Field level specifications
+extend google.protobuf.FieldOptions {
+  GormFieldOptions field = 52119;
+}
+
+message GormFieldOptions {
+  string tag = 1;
+  bool drop = 2;
+  string type = 3;
+
+ /*  TODO: v2
+ oneof association {
+    HasOneOptions has_one = 3;
+    BelongsToOptions belongs_to = 4;
+    HasManyOptions has_many = 5;
+    ManyToManyOptions many_to_many = 6;
+  }
+  string reference_of = 7;
+
+  */
+}

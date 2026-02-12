@@ -1,0 +1,13 @@
+syntax = "proto3";
+package apiv1;
+option go_package = "github.com/alex-held/rotoc-gen-gorm/examples/simple";
+
+import "gormizer/gorm.proto";
+
+message Test {
+  option (alexheld.gormizer.opts) = {
+    gormize: true
+  };
+
+  string HelloWorld = 1;
+}

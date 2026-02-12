@@ -1,0 +1,7 @@
+version: v2
+plugins:
+  - local: [ "go", "run", "github.com/alex-held/protoc-gen-gorm/cmd/protoc-gen-gorm" ]
+    out: internal/gen/go
+    opt:
+      - additional_properties=true
+      - target=proto+json-strict-bundle
